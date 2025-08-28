@@ -4,6 +4,7 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGener
 from langchain_community.vectorstores import FAISS
 from langchain.chains import RetrievalQA
 
+
 class RAGComponent:
     def __init__(self, file_path: str, gemini_model: str, embedding_model: str, google_api_key: str):
         self.file_path = file_path
@@ -15,13 +16,15 @@ class RAGComponent:
     def load_and_process_csv(self):
         loader = CSVLoader(file_path=self.file_path)
         docs = loader.load()
+
         splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
         chunks = splitter.split_documents(docs)
+
         self.vector_store = FAISS.from_documents(chunks, self.embeddings)
         self.qa_chain = RetrievalQA.from_chain_type(
             llm=self.llm,
             chain_type="stuff",
-            retriever=self.vector_store.as_retriever(search_k=5)
+            retriever=self.vector_store.as_retriever(search_k=5),
         )
 
     def query(self, text: str) -> str:

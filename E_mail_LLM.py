@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 class EmailStructuringAgent:
     def __init__(self):
         # Configure Gemini
@@ -15,9 +16,7 @@ class EmailStructuringAgent:
         self.model = genai.GenerativeModel("gemini-1.5-pro")  # or gemini-1.5-flash
 
     def generate_email(self, subject_prompt, body_prompt):
-        """
-        Generate subject and body for email using Gemini
-        """
+        """ Generate subject and body for email using Gemini """
         subject_response = self.model.generate_content(subject_prompt)
         body_response = self.model.generate_content(body_prompt)
 
@@ -36,9 +35,7 @@ class EmailAutomationAgent:
         self.sender_password = os.getenv("SENDER_PASSWORD")
 
     def send_email(self, receiver_email, subject, body):
-        """
-        Send an email using SMTP
-        """
+        """ Send an email using SMTP """
         try:
             # Build the message
             msg = MIMEMultipart()
@@ -54,7 +51,6 @@ class EmailAutomationAgent:
                 server.sendmail(self.sender_email, receiver_email, msg.as_string())
 
             print(f"✅ Email sent successfully to {receiver_email}!")
-
         except Exception as e:
             print(f"❌ Error sending email: {e}")
 

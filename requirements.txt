@@ -1,0 +1,27 @@
+python-dotenv>=1.0.1
+
+google-generativeai>=0.7.2 # Matches import google.generativeai as genai
+
+langchain>=0.2.14 # Base LangChain dependency for chains/text_splitter
+
+langchain-google-genai>=2.1.10 # ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+
+langchain-community>=0.2.12 # CSVLoader, FAISS community integrations
+
+faiss-cpu>=1.8.0.post1 # Vector store runtime (CPU build)
+
+pandas>=2.2.2 # CSV/Excel reading in email_automation_agent.py
+
+openpyxl>=3.1.5 # Excel engine used explicitly
+
+rapidfuzz>=3.9.6 # Fuzzy name match in orchestrator.py
+
+sounddevice>=0.4.6 # Mic capture in voice_whisper.py
+
+openai-whisper>=20231117 # whisper package import and transcribe
+
+numpy>=1.26.4 # Underpins sounddevice/whisper arrays
+
+tiktoken>=0.7.0 # Common whisper dep compatibility
+
+typing-extensions>=4.12.2 # Compatibility for various libs
